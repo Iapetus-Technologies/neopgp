@@ -1,0 +1,24 @@
+# Java and Java Card build outputs
+/build/
+/out/
+/target/
+*.class
+*.cap
+*.jca
+/NeoPGPApplet.exp
+/NeoPGPApplet.jar
+
+# Workbench report downloads
+/qunit-report*.json
+/qunit-report*.xml
+/apdu-report*.json
+/apdu-report*.xml
+
+# Local editor and OS files
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+.DS_Store
+Thumbs.db

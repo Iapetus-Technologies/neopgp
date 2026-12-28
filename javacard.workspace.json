@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "name": "neopgp-applet-qunit",
+  "appletClass": "cc.walle.neopgp.QUnitFixture",
+  "appletAid": "D2760001240103040010000000000000",
+  "moduleAid": "D27600012401",
+  "simulator": {
+    "runtime": "auto",
+    "jre": 17,
+    "debugInfo": true
+  }
+}
