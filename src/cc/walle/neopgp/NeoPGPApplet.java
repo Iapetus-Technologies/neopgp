@@ -1249,17 +1249,24 @@ public class NeoPGPApplet extends Applet implements ExtendedLength {
 			 * Some cards (e.g. ACOSJ) doesn't support transaction
 			 * during key generation.
 			 */
-			if (!hasConfiguration(CFG_NO_KEYGEN_TRANSACTION))
-				JCSystem.beginTransaction();
+			boolean generateOutside =
+				hasConfiguration(CFG_NO_KEYGEN_TRANSACTION);
 
-			key.generateKey();
+			if (generateOutside)
+				key.generateKey();
 
-			/* Protect at least the signature counter. */
-			//if (hasConfiguration(CFG_NO_KEYGEN_TRANSACTION))
-			//	JCSystem.beginTransaction();
+			JCSystem.beginTransaction();
 
-			if (key == signatureKey)
-				zeroByteArray(digitalSignatureCounter);
+			if (!generateOutside)
+				key.generateKey();
+
+			// Reset the signature counter transactionally.
+			if (key == signatureKey) {
+				digitalSignatureCounter[0] = 0;
+				digitalSignatureCounter[1] = 0;
+				digitalSignatureCounter[2] = 0;
+			}
+
 			JCSystem.commitTransaction();
 			break;
 		case GENKEY_P1_READ_PUBLICKEY:

@@ -15,6 +15,7 @@
 /apdu-report*.xml
 
 # Local editor and OS files
+.jcdev-local
 .idea/
 .vscode/
 *.iml
